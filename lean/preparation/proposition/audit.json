@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first row and first column of the table refer to a two by two array. All actual recurrence calls use positive dimensions.",
+      "clause": "array-domain",
+      "conclusion": "At every allowed pair of indices, the underlying objects are arrays of exactly the prescribed size and alphabet.",
+      "definitions": "Each index adds one to its array dimension. The matrix positions are labelled and the three elements of Fin 3 are zero, one and two.",
+      "dependencies": "The only types needed to express this array domain are the natural numbers, finite index types and the matrix type from Mathlib.",
+      "hypotheses": "The source assumes positive row and column indices and restricts each entry to the three element alphabet.",
+      "nonvacuity": "The first table entry is two, and the finite matrix carrier exists for every pair of positive parameters.",
+      "quantifiers": "Both source indices start at one. Every call to the count in the target uses positive row and column parameters.",
+      "scope_and_credit": "Hardin specifies the array dimensions in the Name field of A209727. The Offset and displayed table give the positive index origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last gap, the successor still indexes the final row or column. A two by two array has one block to test.",
+      "clause": "local-clockwise-rule",
+      "conclusion": "The array belongs to the counted subtype exactly when all adjacent square blocks pass the pairwise inequality test.",
+      "definitions": "Read the square in row order as a, b, c and d. Its four integer differences follow the upper, right, lower and left edges clockwise.",
+      "dependencies": "The predicate uses finite successor indices, integer subtraction and the list Pairwise predicate. It assumes no counting theorem.",
+      "hypotheses": "Every block uses consecutive rows and columns. All four signed integer differences in that block must be pairwise unequal.",
+      "nonvacuity": "The square with top row zero, two and bottom row one, zero has four different signed differences. The archive also displays example arrays.",
+      "quantifiers": "The test quantifies over each row gap and each column gap using the finite index types for both gaps.",
+      "scope_and_credit": "The local rule of distinct clockwise edge differences in every consecutive square comes from Hardin’s Name field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality is finite, so the normalization is defined at every positive index pair, including the first tabulated entry.",
+      "clause": "normalized-count",
+      "conclusion": "The normalized cardinality is the table entry used by every term of each empirical recurrence.",
+      "definitions": "The finite subtype retains the original row and column positions. Its cardinality is cast to the rationals before division by four.",
+      "dependencies": "The count uses standard finite cardinality and rational arithmetic. No integrality premise or symmetry quotient is involved.",
+      "hypotheses": "The carrier is filtered by the local signed difference predicate. The rational divisor is the fixed nonzero number four.",
+      "nonvacuity": "The cardinality of any finite subtype is defined, including an empty one. The first displayed table entry is already positive.",
+      "quantifiers": "At each positive index pair, the cardinality includes every labelled array satisfying the condition at all gaps.",
+      "scope_and_credit": "Hardin’s Name field prescribes the factor of one quarter, shared by the independent three and five column entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row three the right hand side reads row one. At all subsequent rows the lagged index also stays positive.",
+      "clause": "first-column-recurrence",
+      "conclusion": "The current entry equals twice the entry two rows earlier. This is asserted as the positive first conjunct.",
+      "definitions": "Both entries count arrays of two physical columns under the same local rule and normalization, with a two row lag.",
+      "dependencies": "The recurrence uses the normalized rational count on both sides. It requires no identification with another sequence.",
+      "hypotheses": "The lag of two and the positive index origin give the lower bound of three. The natural parameter shift imposes that bound.",
+      "nonvacuity": "The natural parameter may be zero. At that instance the displayed table gives four at row three and two at row one.",
+      "quantifiers": "A natural parameter plus three runs over every eligible row index. The table column is fixed at one for every term.",
+      "scope_and_credit": "Hardin’s empirical Formula line for the first table column states the equality. The shifted sequence appears in a separate cross reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row four first refers back to row one. Both column endpoints, two and seven, are covered by the stated bounds.",
+      "clause": "columns-two-to-seven-recurrence",
+      "conclusion": "The entry equals the previous entry plus twice the second lag minus twice the third lag, as the positive second conjunct states.",
+      "definitions": "All four terms use one fixed array width and the same local condition. Their row arguments are the current row and the previous three rows.",
+      "dependencies": "The statement uses rational arithmetic and natural indices. The fixed three and five column results establish individual instances.",
+      "hypotheses": "The inclusive column inequalities and the natural shift express the exact column range and the earliest row allowed by the three lags.",
+      "nonvacuity": "Each of the six columns satisfies the bounds. The archived entries at row four and column two give seven on both sides.",
+      "quantifiers": "Each of the six column indices from two through seven is included. For each column, a natural parameter plus four covers all eligible rows.",
+      "scope_and_credit": "Hardin supplies the six column rule in A209727. The independently recorded three and five column problems include other source formulas.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5135ae163cfd7f8ea37b6ff3bf331c7e49054213c544635259645cd9ddf2b003",
+  "repository": "lean4human/L4H-20261211-034613-F802-HardinClockwiseEdgeDifferenceRecurrences",
+  "reviewer_operation": "site-review-FcKLJZfYESGpieaYq023CFzzVH5xCQVyFRtSrR_0fCk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Name field sets the counting rule and the Offset together with the displayed table fixes positive indexing. Both empirical rules in the Formula field are included in the frozen manuscript and Lean conjunction, with lower row bounds obtained from the maximum lags. The examples illustrate the counting rule and the two sequence cross references are separate from the empirical formulas.",
+  "source_digest": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd",
+  "target_id": "proposition"
+}
