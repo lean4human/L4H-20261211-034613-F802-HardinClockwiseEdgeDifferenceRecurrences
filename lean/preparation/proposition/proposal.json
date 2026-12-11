@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be positive integers. Consider labelled $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "  let tableEntry (n k : ℕ) : ℚ :=\n    (Nat.card {X : Matrix (Fin (n + 1)) (Fin (k + 1)) (Fin 3) //\n      ∀ (i : Fin n) (j : Fin k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each consecutive $2\\times2$ block $\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}$, require the four signed integer differences $b-a$, $d-b$, $c-d$ and $a-c$ to be pairwise distinct.",
+      "id": "local-clockwise-rule",
+      "lean_fragment": "  let distinctClockwise (a b c d : Fin 3) : Prop :=\n    [((b.val : ℤ) - (a.val : ℤ)),\n     ((d.val : ℤ) - (b.val : ℤ)),\n     ((c.val : ℤ) - (d.val : ℤ)),\n     ((a.val : ℤ) - (c.val : ℤ))].Pairwise (· ≠ ·)\n  let tableEntry (n k : ℕ) : ℚ :=\n    (Nat.card {X : Matrix (Fin (n + 1)) (Fin (k + 1)) (Fin 3) //\n      ∀ (i : Fin n) (j : Fin k),\n        distinctClockwise (X i.castSucc j.castSucc) (X i.castSucc j.succ)\n          (X i.succ j.castSucc) (X i.succ j.succ)} : ℚ) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,k)$ be the number of such arrays divided by four in $\\mathbb{Q}$.",
+      "id": "normalized-count",
+      "lean_fragment": "  let tableEntry (n k : ℕ) : ℚ :=\n    (Nat.card {X : Matrix (Fin (n + 1)) (Fin (k + 1)) (Fin 3) //\n      ∀ (i : Fin n) (j : Fin k),\n        distinctClockwise (X i.castSucc j.castSucc) (X i.castSucc j.succ)\n          (X i.succ j.castSucc) (X i.succ j.succ)} : ℚ) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin’s first empirical recurrence asserts that for every integer $n\\ge 3$,\n$$\nT(n,1)=2T(n-2,1).\n$$",
+      "id": "first-column-recurrence",
+      "lean_fragment": "  (∀ m : ℕ, tableEntry (m + 3) 1 = 2 * tableEntry (m + 1) 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "His second asserts that for every integer $k$ with $2\\le k\\le 7$ and every integer $n\\ge 4$,\n$$\nT(n,k)=T(n-1,k)+2T(n-2,k)-2T(n-3,k).\n$$",
+      "id": "columns-two-to-seven-recurrence",
+      "lean_fragment": "    (∀ k : ℕ, 2 ≤ k → k ≤ 7 → ∀ m : ℕ,\n      tableEntry (m + 4) k =\n        tableEntry (m + 3) k + 2 * tableEntry (m + 2) k - 2 * tableEntry (m + 1) k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies both recurrence laws, the integer differences and the positive table indices. With initial counts, each law determines the sequence at its specified width.",
+      "credit": "R. H. Hardin recorded both empirical rules in OEIS entry A209727. The cited Trureturing results establish the instances for arrays with three and five columns.",
+      "motivation": "Hardin’s empirical rules predict how the normalized counts of arrays with distinct clockwise edge differences change as the arrays gain rows.",
+      "statement": "Hardin’s first empirical recurrence asserts that for every integer $n\\ge 3$,\n$$\nT(n,1)=2T(n-2,1).\n$$\nHis second asserts that for every integer $k$ with $2\\le k\\le 7$ and every integer $n\\ge 4$,\n$$\nT(n,k)=T(n-1,k)+2T(n-2,k)-2T(n-3,k).\n$$",
+      "title": "Hardin’s recurrences for arrays with distinct clockwise edge differences"
+    },
+    "zh": {
+      "contribution": "形式化目标明确两条递推、有符号整数边差和正整数表下标。结合初始计数，递推能确定各指定宽度的完整数列。",
+      "credit": "R. H. Hardin 在 OEIS 条目 A209727 中记录了两条经验递推。所引 Trureturing 结果证明了实际宽度为三列和五列的情形。",
+      "motivation": "Hardin 的经验规则预测增加数组行数时，满足相邻方块顺时针边差互异条件的数组计数如何变化。",
+      "statement": "Hardin 的第一条经验递推断言，对每个整数 $n\\ge 3$，\n$$\nT(n,1)=2T(n-2,1).\n$$\n第二条断言，对每个满足 $2\\le k\\le 7$ 的整数 $k$ 和每个整数 $n\\ge 4$，\n$$\nT(n,k)=T(n-1,k)+2T(n-2,k)-2T(n-3,k).\n$$",
+      "title": "Hardin 关于顺时针边差互异数组的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034613-F802-HardinClockwiseEdgeDifferenceRecurrences",
+  "review_scope": {
+    "boundary_cases": "The first applicable row is three or four according to the law, where the furthest lag is row one. Both endpoint columns are included.",
+    "correspondence": {
+      "conclusion": "In the first column the current value equals twice the second lag. For the other stated columns it equals the previous value plus twice the second lag minus twice the third lag.",
+      "correspondence": "Finite types specify all entries and gaps. Lean tests the four signed differences in each adjacent block and expresses the row bounds by natural shifts.",
+      "definitions": "Count labelled arrays over zero, one and two whose adjacent squares have four pairwise distinct signed clockwise edge differences. Divide the cardinality by four in the rationals.",
+      "hypotheses": "The source indices are positive. The first law starts at row three in the first column. The second starts at row four in each of columns two through seven.",
+      "reviewer": "site-review-FcKLJZfYESGpieaYq023CFzzVH5xCQVyFRtSrR_0fCk",
+      "scope": "The original two recurrences form a conjunction. The fixed three and five column results address two instances of the second law.",
+      "source_statement": "The Formula field in revision eleven of Hardin’s OEIS entry A209727 gives one empirical rule for the first column and a second rule for columns two through seven."
+    },
+    "dependencies": "The target uses Mathlib for the finite structures, cardinality and rational numbers. It introduces no premise based on the cited partial results.",
+    "domains": "Table indices are positive integers, the entry alphabet is zero through two, differences are integers and the normalized counts are rational numbers.",
+    "nonvacuity": "The permitted column interval is nonempty and the natural parameter ranges from zero upwards. The count is defined at all those arguments.",
+    "preparer": "site-publication-0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
+    "reviewer": "site-review-FcKLJZfYESGpieaYq023CFzzVH5xCQVyFRtSrR_0fCk",
+    "source_sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd",
+    "target_digest": "6413de9189cbd59d76ba924190f0549b4139354a4b072bf96dd7c96b24193edd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A209727, revision 11. The Formula field contains the empirical rules for the first table column and for the second through seventh table columns. The Name and Offset fields specify the arrays and the positive indices.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the table and recorded the empirical recurrences. The Trureturing formalizations of OEIS A209721 and A209723 establish the recurrence for arrays with three and five columns, respectively.",
+    "revision": "0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
+    "sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd"
+  },
+  "source_digest": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd",
+  "sources": {
+    "README.md": {
+      "sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let distinctClockwise (a b c d : Fin 3) : Prop :=\n    [((b.val : ℤ) - (a.val : ℤ)),\n     ((d.val : ℤ) - (b.val : ℤ)),\n     ((c.val : ℤ) - (d.val : ℤ)),\n     ((a.val : ℤ) - (c.val : ℤ))].Pairwise (· ≠ ·)\n  let tableEntry (n k : ℕ) : ℚ :=\n    (Nat.card {X : Matrix (Fin (n + 1)) (Fin (k + 1)) (Fin 3) //\n      ∀ (i : Fin n) (j : Fin k),\n        distinctClockwise (X i.castSucc j.castSucc) (X i.castSucc j.succ)\n          (X i.succ j.castSucc) (X i.succ j.succ)} : ℚ) / 4\n  (∀ m : ℕ, tableEntry (m + 3) 1 = 2 * tableEntry (m + 1) 1) ∧\n    (∀ k : ℕ, 2 ≤ k → k ≤ 7 → ∀ m : ℕ,\n      tableEntry (m + 4) k =\n        tableEntry (m + 3) k + 2 * tableEntry (m + 2) k - 2 * tableEntry (m + 1) k)\n",
+    "state": "preparing",
+    "target_digest": "6413de9189cbd59d76ba924190f0549b4139354a4b072bf96dd7c96b24193edd"
+  },
+  "target_id": "proposition"
+}

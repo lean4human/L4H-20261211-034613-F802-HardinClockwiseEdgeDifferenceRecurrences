@@ -24,6 +24,30 @@
           "value": "该猜想给出 Hardin 经验公式所涉及的每种数组宽度随高度变化的递推。递推和初始计数共同确定这些宽度的完整计数序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The first applicable row is three or four according to the law, where the furthest lag is row one. Both endpoint columns are included.",
+        "correspondence": {
+          "conclusion": "In the first column the current value equals twice the second lag. For the other stated columns it equals the previous value plus twice the second lag minus twice the third lag.",
+          "correspondence": "Finite types specify all entries and gaps. Lean tests the four signed differences in each adjacent block and expresses the row bounds by natural shifts.",
+          "definitions": "Count labelled arrays over zero, one and two whose adjacent squares have four pairwise distinct signed clockwise edge differences. Divide the cardinality by four in the rationals.",
+          "hypotheses": "The source indices are positive. The first law starts at row three in the first column. The second starts at row four in each of columns two through seven.",
+          "reviewer": "site-review-FcKLJZfYESGpieaYq023CFzzVH5xCQVyFRtSrR_0fCk",
+          "scope": "The original two recurrences form a conjunction. The fixed three and five column results address two instances of the second law.",
+          "source_statement": "The Formula field in revision eleven of Hardin’s OEIS entry A209727 gives one empirical rule for the first column and a second rule for columns two through seven."
+        },
+        "dependencies": "The target uses Mathlib for the finite structures, cardinality and rational numbers. It introduces no premise based on the cited partial results.",
+        "domains": "Table indices are positive integers, the entry alphabet is zero through two, differences are integers and the normalized counts are rational numbers.",
+        "evidence": {
+          "audit_sha256": "4fcc7413dbb7bb84d94cf363b9a98020e5093756f13ce400dd911a07cce72ff9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5135ae163cfd7f8ea37b6ff3bf331c7e49054213c544635259645cd9ddf2b003"
+        },
+        "nonvacuity": "The permitted column interval is nonempty and the natural parameter ranges from zero upwards. The count is defined at all those arguments.",
+        "preparer": "site-publication-0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
+        "reviewer": "site-review-FcKLJZfYESGpieaYq023CFzzVH5xCQVyFRtSrR_0fCk",
+        "source_sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd",
+        "target_digest": "6413de9189cbd59d76ba924190f0549b4139354a4b072bf96dd7c96b24193edd"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
         "sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6413de9189cbd59d76ba924190f0549b4139354a4b072bf96dd7c96b24193edd"
     }
   }
