@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034613-F802-HardinClockwiseEdgeDifferenceRecurrences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Hardin’s first empirical recurrence asserts that for every integer $n\\ge 3$,\n$$\nT(n,1)=2T(n-2,1).\n$$\nHis second asserts that for every integer $k$ with $2\\le k\\le 7$ and every integer $n\\ge 4$,\n$$\nT(n,k)=T(n-1,k)+2T(n-2,k)-2T(n-3,k).\n$$",
+          "title": "Hardin’s recurrences for arrays with distinct clockwise edge differences",
+          "value": "The conjecture specifies the recurrence in the height for each array width covered by Hardin’s empirical formulas. Together with the initial counts, the recurrences determine the full sequences at those widths."
+        },
+        "zh": {
+          "statement": "Hardin 的第一条经验递推断言，对每个整数 $n\\ge 3$，\n$$\nT(n,1)=2T(n-2,1).\n$$\n第二条断言，对每个满足 $2\\le k\\le 7$ 的整数 $k$ 和每个整数 $n\\ge 4$，\n$$\nT(n,k)=T(n-1,k)+2T(n-2,k)-2T(n-3,k).\n$$",
+          "title": "Hardin 关于顺时针边差互异数组的递推猜想",
+          "value": "该猜想给出 Hardin 经验公式所涉及的每种数组宽度随高度变化的递推。递推和初始计数共同确定这些宽度的完整计数序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A209727, revision 11. The Formula field contains the empirical rules for the first table column and for the second through seventh table columns. The Name and Offset fields specify the arrays and the positive indices.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the table and recorded the empirical recurrences. The Trureturing formalizations of OEIS A209721 and A209723 establish the recurrence for arrays with three and five columns, respectively.",
+        "revision": "0c45d6da63f439bafaedb61aabb1b0db3c415fc7",
+        "sha256": "dcbd38a50a0396a70dd6ca1e8e0df0df22a1c959bcbab02f2f2a1b0a3aebf3bd"
+      },
+      "state": "preparing",
+      "target_digest": "6413de9189cbd59d76ba924190f0549b4139354a4b072bf96dd7c96b24193edd"
+    }
+  }
 }
